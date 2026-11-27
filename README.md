@@ -2,6 +2,8 @@
 
 Long-term memory for [Pipecat](https://github.com/pipecat-ai/pipecat) voice agents, powered by [Ormem](https://ormem.app/api). Callers are remembered across calls: what they said, what changed, and when.
 
+Tested with Pipecat v1.17.0. Maintained by Ormem (we build the Ormem memory API).
+
 Built for voice, where every second counts:
 
 - **Saving never blocks the reply.** New messages are sent to Ormem in the background.
@@ -50,6 +52,14 @@ pipeline = Pipeline([
 | `agent_name` | "assistant" | Speaker name stored for the agent's messages |
 | `max_memories` | None | Optionally cap memories per turn. Off by default. If set, `"match": true` lines are kept first, never the first N in list order |
 | `conflict_note` | "If two memories disagree, the more recent one…" | Tells the LLM that corrections win |
+
+## Run the demo
+
+Two calls: the caller parks at B14, corrects it to C7, hangs up; in a new call the bot answers C7.
+
+```bash
+python examples/demo.py --env-file .env   # ORMEM_API_KEY plus BEDROCK_API_KEY or OPENAI_API_KEY
+```
 
 ## How it works
 
